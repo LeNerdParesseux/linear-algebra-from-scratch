@@ -59,4 +59,25 @@ expect_error(matrix_add, [], [])
 expect_error(matrix_add, [[1, 2, 3], [4, 5, 6]], [[1, 2], [3, 4], [5, 6]])
 print("[OK] matrix_add")
 
-print("All tests passed")
+assert matrix_scalar_mul(-3, [[1, 2]]) == [[-3, -6]]
+expect_error(matrix_scalar_mul, -3, [[1, 2], [1, 2, 3]])
+print("[OK] matrix_scalar_mul")
+
+assert identity(2) == [[1, 0], [0, 1]]
+expect_error(identity, -9)
+print("[OK] identity")
+
+assert transpose([[1, 2, 3]]) == [[1], [2], [3]]
+expect_error(transpose, [])
+print("[OK] transpose")
+
+assert matrix_vector_mul([[1, 2], [3, 4]], [1, 1]) == [3, 7]
+expect_error(matrix_vector_mul, [[1, 2], [3, 4]], [1,1,1])
+print("[OK] matrix_vector_mul")
+
+assert matrix_multiply([[1, 2], [3, 4]], [[2, 0], [1, 2]]) == [[4, 4], [10, 8]]
+expect_error(matrix_multiply, [[1, 2], [3, 4]], [[1, 2], [3, 4], [5, 6]])
+print("[OK] matrix_multiply")
+
+
+print("****All tests passed****")
