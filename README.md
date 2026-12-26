@@ -52,34 +52,34 @@ linear-algebra-from-scratch/
 
 | Function | Operation | Formula |
 | --- | --- | --- |
-| `vector_add(u, v)` | Add corresponding coordinates | $`(u+v)_i=u_i+v_i`$ |
-| `vector_sub(u, v)` | Subtract corresponding coordinates | $`(u-v)_i=u_i-v_i`$ |
-| `scalar_multiply_vector(k, v)` | Scale a vector | $`(kv)_i=kv_i`$ |
-| `dot(u, v)` | Dot product | $`u\cdot v=\sum_{i=1}^{n}u_iv_i`$ |
-| `norm(v)` | Euclidean length | $`\lVert v\rVert_2=\sqrt{\sum_{i=1}^{n}v_i^2}`$ |
-| `distance(u, v)` | Euclidean distance | $`d(u,v)=\sqrt{\sum_{i=1}^{n}(u_i-v_i)^2}`$ |
+| vector_add(u, v) | Add corresponding coordinates | $`(u+v)_i=u_i+v_i`$ |
+| vector_sub(u, v) | Subtract corresponding coordinates | $`(u-v)_i=u_i-v_i`$ |
+| scalar_multiply_vector(k, v) | Scale a vector | $`(kv)_i=kv_i`$ |
+| dot(u, v) | Dot product | $`u\cdot v=\sum_{i=1}^{n}u_iv_i`$ |
+| norm(v) | Euclidean length | $`\lVert v\rVert_2=\sqrt{\sum_{i=1}^{n}v_i^2}`$ |
+| distance(u, v) | Euclidean distance | $`d(u,v)=\sqrt{\sum_{i=1}^{n}(u_i-v_i)^2}`$ |
 
 #### Matrices
 
 | Function | Operation | Formula or method |
 | --- | --- | --- |
-| `matrix_shape(A)` | Check that all rows have the same length | Return `(rows, columns)`. |
-| `matrix_add(A, B)` | Add corresponding entries | $`(A+B)_{ij}=a_{ij}+b_{ij}`$ |
-| `matrix_scalar_mul(k, A)` | Scale every entry | $`(kA)_{ij}=ka_{ij}`$ |
-| `identity(n)` | Build an $`n\times n`$ identity matrix | Put ones on the main diagonal and zeros elsewhere. |
-| `transpose(A)` | Exchange rows and columns | $`(A^T)_{ij}=a_{ji}`$ |
-| `matrix_vector_mul(A, v)` | Take the dot product of each row with a vector | $`(Av)_i=\sum_{j=1}^{n}a_{ij}v_j`$ |
-| `matrix_multiply(A, B)` | Take the dot product of each row of $`A`$ with each column of $`B`$ | $`(AB)_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}`$ |
-| `print_matrix(A)` | Display a matrix | Print one row per line. |
+| matrix_shape(A) | Check that all rows have the same length | Return `(rows, columns)`. |
+| matrix_add(A, B) | Add corresponding entries | $`(A+B)_{ij}=a_{ij}+b_{ij}`$ |
+| matrix_scalar_mul(k, A) | Scale every entry | $`(kA)_{ij}=ka_{ij}`$ |
+| identity(n) | Build an $`n\times n`$ identity matrix | Put ones on the main diagonal and zeros elsewhere. |
+| transpose(A) | Exchange rows and columns | $`(A^T)_{ij}=a_{ji}`$ |
+| matrix_vector_mul(A, v) | Take the dot product of each row with a vector | $`(Av)_i=\sum_{j=1}^{n}a_{ij}v_j`$ |
+| matrix_multiply(A, B) | Take the dot product of each row of $`A`$ with each column of $`B`$ | $`(AB)_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}`$ |
+| print_matrix(A) | Display a matrix | Print one row per line. |
 
 #### Linear systems
 
 | Function | Operation | Formula or method |
 | --- | --- | --- |
-| `is_upper_triangular(A)` | Check that every entry below the main diagonal is zero | $`a_{ij}=0`$ whenever $`i>j`$ |
-| `gaussian_elimination(A, b)` | Reduce the system using partial pivoting | $`[A\mid b]\rightarrow[U\mid y]`$ |
-| `back_substitution(U, y)` | Solve from the last row upwards | $`x_i=\frac{y_i-\sum_{j=i+1}^{n}u_{ij}x_j}{u_{ii}}`$ |
-| `solve_linear_system(A, b)` | Find the unique solution of $`Ax=b`$ | Apply Gaussian elimination, then back substitution. |
+| is_upper_triangular(A) | Check that every entry below the main diagonal is zero | $`a_{ij}=0`$ whenever $`i>j`$ |
+| gaussian_elimination(A, b) | Transform the linear system into an equivalent upper triangular system using partial pivoting | $`Ax=b \rightarrow Ux=y`$ |
+| back_substitution(U, y) | Solve from the last row upwards | $`x_i=\frac{y_i-\sum_{j=i+1}^{n}u_{ij}x_j}{u_{ii}}`$ |
+| solve_linear_system(A, b) | Find the unique solution of $`Ax=b`$ | Apply Gaussian elimination, then back substitution. |
 
 ### How the solver works
 
@@ -97,12 +97,21 @@ Applying the same operations to the right-hand side keeps the system equivalent 
 
 ## Skills obtained
 
-This was my first time turning mathematical methods of this complexity into working code.
+- **Linear algebra** : Vector and matrix operations, dot products,
+  Euclidean norms, matrix transposition and determinant computation
+  through Laplace expansion.
 
-- **Linear algebra.** I learned how to multiply and transpose matrices, compute determinants by Laplace expansion, and solve systems using Gaussian elimination and back substitution.
-- **Algorithm design.** I learned to translate sums into loops and to keep track of row operations. Pivoting helped me understand why a zero on the diagonal can sometimes be fixed by swapping two equations.
-- **Python packaging.** I built my first installable library, configured package discovery in `pyproject.toml`, and used `__init__.py` files to simplify imports.
-- **Testing.** I learned to check both the numerical result of a calculation and how a function responds to invalid input.
+- **Linear system solving** : Gaussian elimination with partial
+  pivoting, matrix triangularization, elementary row operations
+  and back substitution.
+
+- **Algorithm design** : Translating mathematical formulas into
+  algorithms, decomposing complex operations into reusable functions
+  and handling mathematical constraints and singular systems.
+
+- **Python packaging** : Building an installable Python library,
+  configuring package discovery with `pyproject.toml` and setuptools,
+  and organizing modules and subpackages through `__init__.py`.
 
 ## Usage
 
