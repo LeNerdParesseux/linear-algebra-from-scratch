@@ -52,38 +52,38 @@ linear-algebra-from-scratch/
 
 | Function | Operation | Formula |
 | --- | --- | --- |
-| `vector_add(u, v)` | Add corresponding coordinates | $(u+v)_i=u_i+v_i$ |
-| `vector_sub(u, v)` | Subtract corresponding coordinates | $(u-v)_i=u_i-v_i$ |
-| `scalar_multiply_vector(k, v)` | Scale a vector | $(kv)_i=kv_i$ |
-| `dot(u, v)` | Dot product | $u\cdot v=\sum_{i=1}^{n}u_iv_i$ |
-| `norm(v)` | Euclidean length | $\lVert v\rVert_2=\sqrt{\sum_{i=1}^{n}v_i^2}$ |
-| `distance(u, v)` | Euclidean distance | $d(u,v)=\sqrt{\sum_{i=1}^{n}(u_i-v_i)^2}$ |
+| `vector_add(u, v)` | Add corresponding coordinates | $`(u+v)_i=u_i+v_i`$ |
+| `vector_sub(u, v)` | Subtract corresponding coordinates | $`(u-v)_i=u_i-v_i`$ |
+| `scalar_multiply_vector(k, v)` | Scale a vector | $`(kv)_i=kv_i`$ |
+| `dot(u, v)` | Dot product | $`u\cdot v=\sum_{i=1}^{n}u_iv_i`$ |
+| `norm(v)` | Euclidean length | $`\lVert v\rVert_2=\sqrt{\sum_{i=1}^{n}v_i^2}`$ |
+| `distance(u, v)` | Euclidean distance | $`d(u,v)=\sqrt{\sum_{i=1}^{n}(u_i-v_i)^2}`$ |
 
 #### Matrices
 
 | Function | Operation | Formula or method |
 | --- | --- | --- |
 | `matrix_shape(A)` | Check that all rows have the same length | Return `(rows, columns)`. |
-| `matrix_add(A, B)` | Add corresponding entries | $(A+B)_{ij}=a_{ij}+b_{ij}$ |
-| `matrix_scalar_mul(k, A)` | Scale every entry | $(kA)_{ij}=ka_{ij}$ |
-| `identity(n)` | Build an $n\times n$ identity matrix | Put ones on the main diagonal and zeros elsewhere. |
-| `transpose(A)` | Exchange rows and columns | $(A^T)_{ij}=a_{ji}$ |
-| `matrix_vector_mul(A, v)` | Take the dot product of each row with a vector | $(Av)_i=\sum_{j=1}^{n}a_{ij}v_j$ |
-| `matrix_multiply(A, B)` | Take the dot product of each row of $A$ with each column of $B$ | $(AB)_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}$ |
+| `matrix_add(A, B)` | Add corresponding entries | $`(A+B)_{ij}=a_{ij}+b_{ij}`$ |
+| `matrix_scalar_mul(k, A)` | Scale every entry | $`(kA)_{ij}=ka_{ij}`$ |
+| `identity(n)` | Build an $`n\times n`$ identity matrix | Put ones on the main diagonal and zeros elsewhere. |
+| `transpose(A)` | Exchange rows and columns | $`(A^T)_{ij}=a_{ji}`$ |
+| `matrix_vector_mul(A, v)` | Take the dot product of each row with a vector | $`(Av)_i=\sum_{j=1}^{n}a_{ij}v_j`$ |
+| `matrix_multiply(A, B)` | Take the dot product of each row of $`A`$ with each column of $`B`$ | $`(AB)_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}`$ |
 | `print_matrix(A)` | Display a matrix | Print one row per line. |
 
 #### Linear systems
 
 | Function | Operation | Formula or method |
 | --- | --- | --- |
-| `is_upper_triangular(A)` | Check that every entry below the main diagonal is zero | $a_{ij}=0$ whenever $i>j$ |
-| `gaussian_elimination(A, b)` | Reduce the system using partial pivoting | $[A\mid b]\rightarrow[U\mid y]$ |
-| `back_substitution(U, y)` | Solve from the last row upwards | $x_i=\frac{y_i-\sum_{j=i+1}^{n}u_{ij}x_j}{u_{ii}}$ |
-| `solve_linear_system(A, b)` | Find the unique solution of $Ax=b$ | Apply Gaussian elimination, then back substitution. |
+| `is_upper_triangular(A)` | Check that every entry below the main diagonal is zero | $`a_{ij}=0`$ whenever $`i>j`$ |
+| `gaussian_elimination(A, b)` | Reduce the system using partial pivoting | $`[A\mid b]\rightarrow[U\mid y]`$ |
+| `back_substitution(U, y)` | Solve from the last row upwards | $`x_i=\frac{y_i-\sum_{j=i+1}^{n}u_{ij}x_j}{u_{ii}}`$ |
+| `solve_linear_system(A, b)` | Find the unique solution of $`Ax=b`$ | Apply Gaussian elimination, then back substitution. |
 
 ### How the solver works
 
-At each step $k$, the solver selects the entry with the largest absolute value in column $k$ among rows $k$ through $n$. It swaps that row with row $k$, then clears each entry below the pivot using the following operation on the augmented matrix.
+At each step $`k`$, the solver selects the entry with the largest absolute value in column $`k`$ among rows $`k`$ through $`n`$. It swaps that row with row $`k`$, then clears each entry below the pivot using the following operation on the augmented matrix.
 
 $$
 R_i \leftarrow R_i - \frac{a_{ik}}{a_{kk}}R_k, \qquad i>k
@@ -147,7 +147,7 @@ print(transpose(A))           # [[1, 3], [2, 4]]
 
 ### Linear systems
 
-Solve the equations $2x+y=5$ and $x+3y=5$.
+Solve the equations $`2x+y=5`$ and $`x+3y=5`$.
 
 ```python
 from linear_algebra.systems import solve_linear_system
